@@ -11,7 +11,8 @@
                     <i class="iconfont icon-refresh"></i>
                 </div>
                 <img :src="'data:image/png;base64,' + pointBackImgBase" ref="canvas" alt=""
-                    style="width:100%;height:100%;display:block" @click="bindingClick ? canvasClick($event) : undefined">
+                    style="width:100%;height:100%;display:block"
+                    @click="bindingClick ? canvasClick($event) : undefined">
 
                 <div v-for="(tempPoint, index) in tempPoints" :key="index" class="point-area" :style="{
                     'background-color': '#1abd6c',

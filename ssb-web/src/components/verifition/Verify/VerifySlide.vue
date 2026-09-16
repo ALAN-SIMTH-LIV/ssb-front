@@ -10,7 +10,8 @@
                 <div class="verify-refresh" @click="refresh" v-show="showRefresh"><i class="iconfont icon-refresh"></i>
                 </div>
                 <transition name="tips">
-                    <span class="verify-tips" v-if="tipWords" :class="passFlag ? 'suc-bg' : 'err-bg'">{{ tipWords }}</span>
+                    <span class="verify-tips" v-if="tipWords" :class="passFlag ? 'suc-bg' : 'err-bg'">{{ tipWords
+                    }}</span>
                 </transition>
             </div>
         </div>
@@ -249,7 +250,7 @@ export default {
                     "token": backToken.value
                 }
                 reqCheck(data).then(res => {
-                    if (res.repCode == "0000") {
+                    if (res.data.repCode == "0000") {
                         moveBlockBackgroundColor.value = '#5cb85c'
                         leftBarBorderColor.value = '#5cb85c'
                         iconColor.value = '#fff'
@@ -320,13 +321,13 @@ export default {
                 captchaType: captchaType.value
             }
             reqGet(data).then(res => {
-                if (res.repCode == "0000") {
-                    backImgBase.value = res.repData.originalImageBase64
-                    blockBackImgBase.value = res.repData.jigsawImageBase64
-                    backToken.value = res.repData.token
-                    secretKey.value = res.repData.secretKey
+                if (res.data.repCode == "0000") {
+                    backImgBase.value = res.data.repData.originalImageBase64
+                    blockBackImgBase.value = res.data.repData.jigsawImageBase64
+                    backToken.value = res.data.repData.token
+                    secretKey.value = res.data.repData.secretKey
                 } else {
-                    tipWords.value = res.repMsg;
+                    tipWords.value = res.data.repMsg;
                 }
             })
         }
