@@ -11,7 +11,7 @@
                 </div>
                 <transition name="tips">
                     <span class="verify-tips" v-if="tipWords" :class="passFlag ? 'suc-bg' : 'err-bg'">{{ tipWords
-                    }}</span>
+                        }}</span>
                 </transition>
             </div>
         </div>
@@ -47,8 +47,8 @@
  * VerifySlide
  * @description 滑块
  * */
-import { aesEncrypt } from "./../utils/ase"
-import { resetSize } from './../utils/util'
+import { aesEncrypt } from "@/utils/verifyAes"
+import { resetSize } from '@/utils/verifySize'
 import api from "@/api"
 import { computed, onMounted, reactive, ref, watch, nextTick, toRefs, watchEffect, getCurrentInstance } from 'vue';
 //  "captchaType":"blockPuzzle",

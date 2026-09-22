@@ -47,8 +47,8 @@
  * VerifyPoints
  * @description 点选
  * */
-import { resetSize, _code_chars, _code_color1, _code_color2 } from './../utils/util'
-import { aesEncrypt } from "./../utils/ase"
+import { resetSize, _code_chars, _code_color1, _code_color2 } from '@/utils/verifySize'
+import { aesEncrypt } from "@/utils/verifyAes"
 import api from "@/api"
 import { computed, onMounted, reactive, ref, watch, nextTick, toRefs, watchEffect, getCurrentInstance } from 'vue';
 export default {
