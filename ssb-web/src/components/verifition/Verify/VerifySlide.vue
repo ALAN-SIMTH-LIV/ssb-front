@@ -49,7 +49,7 @@
  * */
 import { aesEncrypt } from "./../utils/ase"
 import { resetSize } from './../utils/util'
-import { reqGet, reqCheck } from "./../api/index"
+import api from "@/api"
 import { computed, onMounted, reactive, ref, watch, nextTick, toRefs, watchEffect, getCurrentInstance } from 'vue';
 //  "captchaType":"blockPuzzle",
 export default {
@@ -202,7 +202,7 @@ export default {
             } else {           //兼容移动端
                 var x = e.touches[0].pageX;
             }
-            console.log(barArea);
+            // console.log(barArea);
             startLeft.value = Math.floor(x - barArea.value.getBoundingClientRect().left);
             startMoveTime.value = +new Date();    //开始滑动的时间
             if (isEnd.value == false) {
@@ -249,7 +249,7 @@ export default {
                     "pointJson": secretKey.value ? aesEncrypt(JSON.stringify({ x: moveLeftDistance, y: 5.0 }), secretKey.value) : JSON.stringify({ x: moveLeftDistance, y: 5.0 }),
                     "token": backToken.value
                 }
-                reqCheck(data).then(res => {
+                api.captcha.check(data).then(res => {
                     if (res.data.repCode == "0000") {
                         moveBlockBackgroundColor.value = '#5cb85c'
                         leftBarBorderColor.value = '#5cb85c'
@@ -320,7 +320,7 @@ export default {
             let data = {
                 captchaType: captchaType.value
             }
-            reqGet(data).then(res => {
+            api.captcha.get(data).then(res => {
                 if (res.data.repCode == "0000") {
                     backImgBase.value = res.data.repData.originalImageBase64
                     blockBackImgBase.value = res.data.repData.jigsawImageBase64

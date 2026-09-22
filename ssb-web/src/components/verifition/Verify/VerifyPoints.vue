@@ -49,7 +49,7 @@
  * */
 import { resetSize, _code_chars, _code_color1, _code_color2 } from './../utils/util'
 import { aesEncrypt } from "./../utils/ase"
-import { reqGet, reqCheck } from "./../api/index"
+import api from "@/api"
 import { computed, onMounted, reactive, ref, watch, nextTick, toRefs, watchEffect, getCurrentInstance } from 'vue';
 export default {
     name: 'VerifyPoints',
@@ -154,7 +154,7 @@ export default {
                         "pointJson": secretKey.value ? aesEncrypt(JSON.stringify(checkPosArr), secretKey.value) : JSON.stringify(checkPosArr),
                         "token": backToken.value
                     }
-                    reqCheck(data).then(res => {
+                    api.captcha.check(data).then(res => {
                         if (res.repCode == "0000") {
                             barAreaColor.value = '#4cae4c'
                             barAreaBorderColor.value = '#5cb85c'
@@ -212,7 +212,7 @@ export default {
             let data = {
                 captchaType: captchaType.value
             }
-            reqGet(data).then(res => {
+            api.captcha.get(data).then(res => {
                 if (res.repCode == "0000") {
                     pointBackImgBase.value = res.repData.originalImageBase64
                     backToken.value = res.repData.token

@@ -32,10 +32,13 @@
 import { ref, reactive, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import Verify from '@/components/verifition/Verify.vue'
-import request from '@/components/verifition/utils/axios'
+import api from '@/api'
+import { ElMessage } from 'element-plus'
+import { useTokenStore } from '@/stores/token'
 
 const router = useRouter()
 const verifyRef = ref(null)
+const token = useTokenStore()
 
 // 表单数据
 const form = reactive({
@@ -78,22 +81,18 @@ const onVerifySuccess = (params) => {
     captchaVerification.value = params.captchaVerification
 
     // 调后端发送验证码
-    request({
-        url: '/api/captcha/sendEmail',
-        method: 'post',
-        data: {
-            email: form.email.trim(),
-            captchaVerification: params.captchaVerification,
-        },
+    api.captcha.sendEmail({
+        email: form.email.trim(),
+        captchaVerification: params.captchaVerification,
     })
         .then((response) => {
-            console.log('验证码发送成功:', response.data)
+            ElMessage.success('验证码发送成功')
             // 开始倒计时
             startCountdown()
         })
         .catch((error) => {
-            console.error('发送失败:', error)
-            alert('发送验证码失败，请重试')
+            // console.error('发送失败:', error.message)
+            ElMessage.error(error.message)
         })
 }
 
@@ -112,27 +111,24 @@ const startCountdown = () => {
 const handleLogin = () => {
     if (!validateEmail()) return
     if (!form.captcha) {
-        alert('请输入验证码')
+        ElMessage.warning('请输入验证码')
         return
     }
 
     // 调登录接口
-    request({
-        url: '/api/auth/login',
-        method: 'post',
-        data: {
-            email: form.email.trim(),
-            code: form.captcha,
-        },
+    api.account.login({
+        email: form.email.trim(),
+        code: form.captcha
     })
         .then((response) => {
-            console.log('登录成功:', response.data)
+            // console.log('登录成功:', response)
+            token.setToken(response.data)
             // 存token、跳转首页等
-            router.push('/home')
+            router.push('/layout')
         })
         .catch((error) => {
-            console.error('登录失败:', error)
-            alert('登录失败，请检查验证码是否正确')
+            // console.error('登录失败:', error)
+            ElMessage.error(error.message)
         })
 }
 </script>

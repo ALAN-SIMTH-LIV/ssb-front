@@ -17,6 +17,7 @@ export default defineConfig({
   },
   // 解决跨域
   server: {
+    port: 5173, // 启动端口
     proxy: {
       '/api': {
         target: 'http://localhost:8080', // 代理目标地址
