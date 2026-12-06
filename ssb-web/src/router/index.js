@@ -1,11 +1,21 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import Login from '@/views/Login.vue';
 import Layout from '@/views/Layout.vue';
+import Index from '@/views/Index.vue';
 
 const routes = [
+    {
+        path: '/',
+        component: Layout,
+        redirect: '/index',
+        children: [
+            {
+                path: 'index',
+                component: Index,
+            }
+        ]
+    },
     { path: '/login', component: Login },
-    { path: '/', redirect: '/login' },
-    { path: '/layout', component: Layout }
 ];
 
 const router = createRouter({

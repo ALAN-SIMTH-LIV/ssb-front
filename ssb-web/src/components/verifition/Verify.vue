@@ -138,6 +138,7 @@ export default {
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
+    z-index: 10000;
 }
 
 .verifybox-top {
@@ -170,7 +171,7 @@ export default {
     position: fixed;
     top: 0;
     left: 0;
-    z-index: 1001;
+    z-index: 9999;
     width: 100%;
     height: 100vh;
     background: rgba(0, 0, 0, .3);

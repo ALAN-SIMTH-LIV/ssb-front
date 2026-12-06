@@ -48,7 +48,7 @@ const form = reactive({
 
 const emailError = ref('')
 const countdown = ref(0)
-const captchaVerification = ref('') // 滑块验证通过后拿到的token
+const captchaVerification = ref('') 
 
 // 邮箱校验
 const validateEmail = () => {
