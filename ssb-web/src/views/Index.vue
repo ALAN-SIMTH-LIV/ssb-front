@@ -1,5 +1,10 @@
 <template>
-    <h1>你好</h1>
+    <div>
+        <h1>主要内容区</h1>
+    </div>
+    <div>
+        <h1>主要内容区</h1>
+    </div>
 </template>
 
 <script setup>
