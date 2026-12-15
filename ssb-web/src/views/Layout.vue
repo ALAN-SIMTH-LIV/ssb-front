@@ -1,88 +1,96 @@
 <template>
-    <el-container class="container">
-        <el-header class="header">
-            <router-link to="/" class="header-left logo-link">
-                <el-image :src="logoUrl" fit="contain" class="logo-img" />
-                <el-link underline="never" class="logo-text" />
-            </router-link>
-
-            <div class="header-center" @click.stop>
+    <div class="layout">
+        <div class="header">
+            <div class="header-left">
+                <img class="header-logo" src="@/assets/images/logo/logo_120x120.svg" alt="WebSite-LOGO" width="50"
+                    height="50">
             </div>
-
+            <div class="header-middle">
+                搜索框
+            </div>
             <div class="header-right">
-                <div class="header-right">
-                    <el-avatar v-if="!isLogin" @click="showLoginDialog = true" style="cursor: pointer;">
-                        未登录
-                    </el-avatar>
-                    <el-popover v-else placement="bottom" center>
-                        <template #reference>
-                            <el-avatar :src="logoUrl" />
-                        </template>
-
-                        <el-button link type="danger">登出</el-button>
-                    </el-popover>
-                </div>
+                个人信息
             </div>
-
-        </el-header>
-        <el-main class="main"><router-view /></el-main>
-
-        <LoginDialog v-model="showLoginDialog" @login-success="isLogin = true" />
-    </el-container>
+        </div>
+        <div class="main"><router-view /></div>
+        <div class="footer">
+            <div class="footer-left">
+                版本号: 0.01
+            </div>
+            <div class="footer-middle">
+                版权信息: 羊蝎
+            </div>
+            <div class="footer-right">
+                联系方式: xxxxxxxxxxx
+                <br />
+                技术支持: 羊蝎
+            </div>
+        </div>
+    </div>
 </template>
 
 <script setup>
-import logoUrl from '@/assets/images/logo.png'
-import { ref } from 'vue'
-import LoginDialog from '@/components/LoginDialog.vue'
 
-const showLoginDialog = ref(false)
-
-const isLogin = ref(true)
 
 </script>
 
 <style scoped>
-.container {
-    min-height: 100vh;
+.layout {
     display: flex;
     flex-direction: column;
-    box-sizing: border-box;
+    height: 100vh;
+    margin: auto;
 }
 
 .header {
-    padding: 0 24px;
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: #99ddcc;
+    min-height: 60px;
+    background: #55e9bc;
+    flex-direction: row;
+    padding: 2px;
+    gap: 1%;
 }
 
 .header-left {
-    display: flex;
-    align-items: center;
-    width: 250px;
-    flex-shrink: 0;
-    text-decoration: none;
+    width: 20%;
 }
 
-.logo-img {
-    width: 40px;
-    height: 40px;
-    margin-right: 10px;
+.header-logo {
+    width: 60px;
+    height: 60px;
+    max-height: 100%;
 }
 
-.logo-text {
-    color: #000;
-    font-size: 20px;
-    font-weight: bold;
+.header-middle {
+    flex: 1;
 }
 
-/* ===== 主内容区 ===== */
+.header-right {
+    width: 20%;
+}
+
 .main {
     flex: 1;
-    overflow-y: auto;
-    padding: 20px;
-    box-sizing: border-box;
+}
+
+.footer {
+    display: flex;
+    min-height: 60px;
+    background-image: linear-gradient(#c9d6df, #f0f5f9);
+    flex-direction: row;
+    justify-content: center;
+    gap: 1%;
+}
+
+.footer-left {
+    width: 33%;
+}
+
+.footer-middle {
+    width: 33%;
+}
+
+.footer-right {
+    width: 33%;
 }
 </style>
